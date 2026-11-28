@@ -166,27 +166,60 @@ id: 22,
 },
 {
 id: 23,
-      title: 'Беззубик',
+      title: 'Springtrap',
       author: '...',
       category: 'Хорроры',
-      image:''
+      image:'https://i.pinimg.com/736x/34/d1/e9/34d1e9a249dfe461418a78a933d8be57.jpg',
 },
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+{
+  id: 24,
+      title: 'Catnap',
+      author: '...',
+      category: 'Хорроры',
+      image:'https://i.pinimg.com/736x/dd/13/8e/dd138eed910cfcd46fa48fef199898e1.jpg',
+},
+{
+   id: 25,
+      title: 'Хагги Вагги',
+      author: '...',
+      category: 'Хорроры',
+      image:'https://i.pinimg.com/736x/b0/e1/84/b0e18445066ca4989cca85459cc0d84d.jpg',
+},
+{
+id: 26,
+      title: 'Prototipe',
+      author: '...',
+      category: 'Хорроры',
+      image:'https://i.pinimg.com/736x/4e/21/c7/4e21c73917f01f732c5eb8228e20ee9e.jpg',
+},
+{
+id: 27,
+      title: 'Мигель',
+      author: '...',
+      category: 'Мультфильмы',
+      image:'https://i.pinimg.com/736x/f6/e0/7c/f6e07cc1bf768fd00890ceea38763008.jpg',
+},
+{
+id: 28,
+      title: 'Хиро',
+      author: '...',
+      category: 'Мультфильмы',
+      image:'https://i.pinimg.com/736x/e9/14/d2/e914d22962d29b752f74d277a6a3a54c.jpg',
+},
+{
+id: 29,
+      title: 'Герои Энвела',
+      author: '...',
+      category: 'Мультфильмы',
+      image:'https://i.pinimg.com/1200x/86/71/51/867151619f21b9b0496addac8e13a041.jpg',
+},
+{
+  id: 30,
+      title: 'Факел',
+      author: '...',
+      category: 'Мультфильмы',
+      image:'https://i.pinimg.com/736x/c4/23/18/c423187ad94821274e3f9a589bd33dee.jpg'
+}
   ]
 
   return (
