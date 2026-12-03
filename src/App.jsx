@@ -1,15 +1,19 @@
 import React, { useState } from 'react';
+import "./index.css"
 import Navbar from './Navbar';
 import Hero from './Hero';
 import ElementGrid from './ElementGrid';
 import Footer from './Footer';
 import ImageModal from './ImageModal';
+import AddSketchModal from './AddSketchModal';
 import './App.css';
+
 
 function App() {
   const [selectedSketch, setSelectedSketch] = useState(null);
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
 
-  const sketches = [
+  const [sketches, setSketches] = useState([
     {
       id: 1,
       title: 'Рисунок Кунг фу панды',
@@ -106,134 +110,157 @@ function App() {
       title: 'Парень',
       author: '...',
       category: 'Люди',
-      image:'https://i.pinimg.com/736x/1f/36/a1/1f36a1c171816e960a100abb8aa10a2b.jpg',
+      image: 'https://i.pinimg.com/736x/1f/36/a1/1f36a1c171816e960a100abb8aa10a2b.jpg',
     },
-{
+    {
       id: 15,
       title: 'Человек паук ',
       author: '...',
       category: 'Исскуство Marvel',
-      image:'https://i.pinimg.com/1200x/d5/50/7c/d5507c63bb26281b0872eea4bba26621.jpg',
-},
-{
-    id: 16,
+      image: 'https://i.pinimg.com/1200x/d5/50/7c/d5507c63bb26281b0872eea4bba26621.jpg',
+    },
+    {
+      id: 16,
       title: 'Железный человек',
       author: '...',
       category: 'Исскуство Marvel',
-      image:'https://i.pinimg.com/1200x/5d/15/f2/5d15f2e7bf1cd4985589b2068ae10bbd.jpg'
-},
-{
-     id: 17,
+      image: 'https://i.pinimg.com/1200x/5d/15/f2/5d15f2e7bf1cd4985589b2068ae10bbd.jpg'
+    },
+    {
+      id: 17,
       title: 'Капитан Америка',
       author: '...',
       category: 'Исскуство Marvel',
-      image:'https://i.pinimg.com/1200x/1d/de/6e/1dde6eb43dbc24b93e7c87acfcf579af.jpg',
-},
-{
+      image: 'https://i.pinimg.com/1200x/1d/de/6e/1dde6eb43dbc24b93e7c87acfcf579af.jpg',
+    },
+    {
       id: 18,
       title: 'Детпул',
       author: '...',
       category: 'Исскуство Marvel',
-      image:' https://i.pinimg.com/1200x/9f/57/d8/9f57d85c2044b1f1fe1af685d604cad5.jpg',
-},
-{
+      image: ' https://i.pinimg.com/1200x/9f/57/d8/9f57d85c2044b1f1fe1af685d604cad5.jpg',
+    },
+    {
       id: 19,
       title: 'Медведи',
       author: '...',
       category: 'скетчи',
-      image:'https://i.pinimg.com/736x/fc/9f/eb/fc9febe59bef8dd54aa001af14141de3.jpg',
-},
-{
+      image: 'https://i.pinimg.com/736x/fc/9f/eb/fc9febe59bef8dd54aa001af14141de3.jpg',
+    },
+    {
       id: 20,
       title: 'Атом',
       author: '...',
       category: 'скетчи',
-      image:'https://i.pinimg.com/1200x/e0/95/af/e095afd5e24ae7dfaf152f40e071c6d6.jpg',
-},
-{
-  id: 21,
+      image: 'https://i.pinimg.com/1200x/e0/95/af/e095afd5e24ae7dfaf152f40e071c6d6.jpg',
+    },
+    {
+      id: 21,
       title: 'Мышка Фредди',
       author: '...',
       category: 'скетчи',
-      image:'https://i.pinimg.com/1200x/c1/09/95/c10995c127838e50ca87398ae2f31cc2.jpg',
-},
-{
-id: 22,
+      image: 'https://i.pinimg.com/1200x/c1/09/95/c10995c127838e50ca87398ae2f31cc2.jpg',
+    },
+    {
+      id: 22,
       title: 'Беззубик',
       author: '...',
       category: 'скетчи',
-      image:'https://i.pinimg.com/1200x/71/21/34/712134d2aa7c24864373463db879445d.jpg',
-},
-{
-id: 23,
+      image: 'https://i.pinimg.com/1200x/71/21/34/712134d2aa7c24864373463db879445d.jpg',
+    },
+    {
+      id: 23,
       title: 'Springtrap',
       author: '...',
       category: 'Хорроры',
-      image:'https://i.pinimg.com/736x/34/d1/e9/34d1e9a249dfe461418a78a933d8be57.jpg',
-},
-{
-  id: 24,
+      image: 'https://i.pinimg.com/736x/34/d1/e9/34d1e9a249dfe461418a78a933d8be57.jpg',
+    },
+    {
+      id: 24,
       title: 'Catnap',
       author: '...',
       category: 'Хорроры',
-      image:'https://i.pinimg.com/736x/dd/13/8e/dd138eed910cfcd46fa48fef199898e1.jpg',
-},
-{
-   id: 25,
+      image: 'https://i.pinimg.com/736x/dd/13/8e/dd138eed910cfcd46fa48fef199898e1.jpg',
+    },
+    {
+      id: 25,
       title: 'Хагги Вагги',
       author: '...',
       category: 'Хорроры',
-      image:'https://i.pinimg.com/736x/b0/e1/84/b0e18445066ca4989cca85459cc0d84d.jpg',
-},
-{
-id: 26,
+      image: 'https://i.pinimg.com/736x/b0/e1/84/b0e18445066ca4989cca85459cc0d84d.jpg',
+    },
+    {
+      id: 26,
       title: 'Prototipe',
       author: '...',
       category: 'Хорроры',
-      image:'https://i.pinimg.com/736x/4e/21/c7/4e21c73917f01f732c5eb8228e20ee9e.jpg',
-},
-{
-id: 27,
+      image: 'https://i.pinimg.com/736x/4e/21/c7/4e21c73917f01f732c5eb8228e20ee9e.jpg',
+    },
+    {
+      id: 27,
       title: 'Мигель',
       author: '...',
       category: 'Мультфильмы',
-      image:'https://i.pinimg.com/736x/f6/e0/7c/f6e07cc1bf768fd00890ceea38763008.jpg',
-},
-{
-id: 28,
+      image: 'https://i.pinimg.com/736x/f6/e0/7c/f6e07cc1bf768fd00890ceea38763008.jpg',
+    },
+    {
+      id: 28,
       title: 'Хиро',
       author: '...',
       category: 'Мультфильмы',
-      image:'https://i.pinimg.com/736x/e9/14/d2/e914d22962d29b752f74d277a6a3a54c.jpg',
-},
-{
-id: 29,
+      image: 'https://i.pinimg.com/736x/e9/14/d2/e914d22962d29b752f74d277a6a3a54c.jpg',
+    },
+    {
+      id: 29,
       title: 'Герои Энвела',
       author: '...',
       category: 'Мультфильмы',
-      image:'https://i.pinimg.com/1200x/86/71/51/867151619f21b9b0496addac8e13a041.jpg',
-},
-{
-  id: 30,
+      image: 'https://i.pinimg.com/1200x/86/71/51/867151619f21b9b0496addac8e13a041.jpg',
+    },
+    {
+      id: 30,
       title: 'Факел',
       author: '...',
       category: 'Мультфильмы',
-      image:'https://i.pinimg.com/736x/c4/23/18/c423187ad94821274e3f9a589bd33dee.jpg'
-}
-  ]
+      image: 'https://i.pinimg.com/736x/c4/23/18/c423187ad94821274e3f9a589bd33dee.jpg'
+    }
+  ]);
+
+  const handleAddSketch = (newSketch) => {
+    setSketches([newSketch, ...sketches]);
+  };
+
+  const handleDeleteSketch = (id) => {
+    if (window.confirm('Вы уверены, что хотите удалить эту идею?')) {
+      setSketches(sketches.filter((item) => item.id !== id));
+    }
+  };
 
   return (
     <div id="top" className="app">
       <Navbar />
       <main>
         <Hero />
-        <ElementGrid items={sketches} onSelect={setSelectedSketch} />
+        <ElementGrid
+          items={sketches}
+          onSelect={setSelectedSketch}
+          onDelete={handleDeleteSketch}
+          onOpenAddModal={() => setIsAddModalOpen(true)}
+        />
       </main>
       <Footer />
 
+      {/* Модальное окно просмотра / увеличения */}
       <ImageModal
         item={selectedSketch}
         onClose={() => setSelectedSketch(null)}
+      />
+
+      {/* Модальное окно добавления новой идеи */}
+      <AddSketchModal
+        isOpen={isAddModalOpen}
+        onClose={() => setIsAddModalOpen(false)}
+        onAdd={handleAddSketch}
       />
     </div>
   );

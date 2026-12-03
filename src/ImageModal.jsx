@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import "./index.css"
 
 function ImageModal({ item, onClose }) {
   const [scale, setScale] = useState(1);
